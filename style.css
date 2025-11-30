@@ -1,0 +1,78 @@
+/* Full Screen aur Mobile Optimization */
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* Scrollbars hataane ke liye */
+    font-family: Arial, sans-serif;
+}
+
+/* Common Classes */
+.hidden {
+    display: none !important;
+}
+
+.full-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center vertically (Button already centered here) */
+    align-items: center; /* Center horizontally (Button already centered here) */
+    background-color: #000; /* Default background black rakha */
+    color: white;
+    z-index: 1000;
+}
+
+/* #mainScreen Styling (Yahan Tabdeeli Ki Hai!) */
+#mainScreen {
+    /* Ab main screen ka background bhi black hoga */
+    background-color: #000; 
+    color: #fff; /* Text white kar diya taake nazar aaye */
+}
+
+/* Button Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); box-shadow: 0 0 25px rgba(255, 69, 0, 0.8); }
+    100% { transform: scale(1); }
+}
+
+#surpriseButton {
+    padding: 25px 50px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: orangered;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    animation: pulse 1.5s infinite; 
+    transition: background-color 0.3s;
+}
+
+/* Loading Spinner Styling */
+.loader {
+    border: 10px solid #f3f3f3; 
+    border-top: 10px solid #e74c3c; 
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    animation: spin 2s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Image Full Screen Styling (Jaisa Pehle Tha) */
+#imageScreen img {
+    width: 100vw; 
+    height: 100vh;
+    object-fit: cover; 
+    display: block;
+}
